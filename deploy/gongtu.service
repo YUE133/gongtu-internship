@@ -1,0 +1,20 @@
+[Unit]
+Description=Gongtu Internship Platform
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/gongtu/server
+EnvironmentFile=/opt/gongtu/server/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+# 内存保护：这台机器只有 1613MB，宁可不重启工途，也不能拖垮 MySQL 和老站
+MemoryMax=400M
+MemoryHigh=300M
+StandardOutput=append:/var/log/gongtu.log
+StandardError=append:/var/log/gongtu.err.log
+
+[Install]
+WantedBy=multi-user.target
